@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sayyid Abdurrahman | Creative Portfolio</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+
+    <style>
+      :root {
+        /* Palette Colorful Modern */
+        --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+        --bg-dark: #0f172a;
+        --card-dark: #1e293b;
+        --text-light: #f8fafc;
+        --text-gray: #cbd5e1;
+      }
+
+      body {
+        font-family: 'Outfit', sans-serif;
+        background-color: var(--bg-dark);
+        color: var(--text-light);
+        overflow-x: hidden;
+      }
+
+      /* --- NAVBAR GLASSMORPHISM --- */
+      .navbar {
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 15px 0;
+      }
+      .navbar-brand span {
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800;
+      }
+      .nav-link {
+        color: var(--text-gray) !important;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+      .nav-link:hover {
+        color: #fff !important;
+        text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+      }
+      .btn-gradient {
+        background: var(--primary-gradient);
+        border: none;
+        color: white;
+        padding: 10px 25px;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .btn-gradient:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px -5px rgba(168, 85, 247, 0.6);
+        color: white;
+      }
+
+      /* --- HERO SECTION --- */
+      .hero-section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        padding-top: 80px;
+        overflow: hidden;
+      }
+      /* Background Glow Effect */
+      .hero-bg-glow {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: var(--primary-gradient);
+        filter: blur(150px);
+        opacity: 0.2;
+        border-radius: 50%;
+        z-index: -1;
+      }
+      .glow-1 {
+        top: -100px;
+        right: -100px;
+      }
+      .glow-2 {
+        bottom: -100px;
+        left: -100px;
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 20px;
+      }
+      .hero-title .highlight {
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero-subtitle {
+        font-size: 1.25rem;
+        color: var(--text-gray);
+        margin-bottom: 30px;
+      }
+
+      /* --- PROFILE PHOTO FRAME --- */
+      .profile-wrapper {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        justify-content: center;
+      }
+      .profile-img {
+        width: 350px;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 30px;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        z-index: 2;
+        transition: transform 0.3s;
+        /* Placeholder color jika foto belum ada */
+        background-color: #334155;
+      }
+      .profile-wrapper:hover .profile-img {
+        transform: scale(1.02);
+      }
+      /* Decorative Shape behind photo */
+      .profile-bg-shape {
+        position: absolute;
+        width: 350px;
+        height: 400px;
+        background: var(--primary-gradient);
+        border-radius: 30px;
+        top: 20px;
+        right: -20px; /* Offset to right */
+        z-index: 1;
+        opacity: 0.8;
+        transition: 0.3s;
+      }
+      .profile-wrapper:hover .profile-bg-shape {
+        top: 25px;
+        right: -25px;
+      }
+
+      /* --- CARDS (Projects & Experience) --- */
+      .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 3rem;
+        text-align: center;
+      }
+      .custom-card {
+        background: #1e293b;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        padding: 30px;
+        height: 100%;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .custom-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: var(--primary-gradient);
+        transform: scaleX(0);
+        transition: transform 0.3s;
+        transform-origin: left;
+      }
+      .custom-card:hover {
+        transform: translateY(-10px);
+        background: #253248;
+        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+      }
+      .custom-card:hover::before {
+        transform: scaleX(1);
+      }
+      .icon-box {
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        color: #a855f7;
+        font-size: 1.5rem;
+      }
+
+      /* --- RESPONSIVE --- */
+      @media (max-width: 991px) {
+        .hero-section {
+          text-align: center;
+          padding-top: 120px;
+        }
+        .hero-title {
+          font-size: 2.5rem;
+        }
+        .profile-wrapper {
+          margin-top: 50px;
+        }
+        .profile-img,
+        .profile-bg-shape {
+          width: 280px;
+          height: 320px;
+        }
+        .profile-bg-shape {
+          right: 0;
+          left: 15px;
+          margin: 0 auto;
+        } /* Center shape on mobile */
+      }
+    </style>
+  </head>
+  <body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="100">
+    <nav class="navbar navbar-expand-lg fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#" style="color: #ffffff">Sayyid<span>.Dev</span></a>
+        <button class="navbar-toggler navbar-dark border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item"><a class="nav-link px-3" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="#experience">Experience</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="#projects">Portfolio</a></li>
+            <li class="nav-item ms-lg-2">
+              <a class="btn btn-gradient" href="mailto:Savvidabdurrahman.20@gmail.com">Contact Me</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+      <div class="hero-bg-glow glow-1"></div>
+      <div class="hero-bg-glow glow-2"></div>
+
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 order-2 order-lg-1">
+            <div class="badge bg-white bg-opacity-10 text-white border border-white border-opacity-25 px-3 py-2 rounded-pill mb-3">👋 Welcome to my portfolio</div>
+            <h1 class="hero-title">
+              I'm Sayyid Abdurrahman <br />
+              <span class="highlight">Engineering Student & Creative Thinker</span>
+            </h1>
+            <p class="hero-subtitle">Mahasiswa Teknik Fisika ITS dengan keahlian di bidang UI/UX Design, Riset, dan Leadership. Menggabungkan logika *Engineering* dengan kreativitas visual.</p>
+            <div class="d-flex gap-3 justify-content-lg-start justify-content-center">
+              <a href="#projects" class="btn btn-gradient">View My Work</a>
+              <a href="https://linkedin.com/in/sayyid-abdurrahman" target="_blank" class="btn btn-outline-light rounded-pill px-4">LinkedIn</a>
+            </div>
+
+            <div class="row mt-5 text-start">
+              <div class="col-4">
+                <h3 class="fw-bold mb-0 text-white">1st</h3>
+                <small class="text-gray">Winner GYIS</small>
+              </div>
+              <div class="col-4">
+                <h3 class="fw-bold mb-0 text-white">OSN</h3>
+                <small class="text-gray">Informatics</small>
+              </div>
+              <div class="col-4">
+                <h3 class="fw-bold mb-0 text-white">ITS</h3>
+                <small class="text-gray">Eng. Physics</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 order-1 order-lg-2 mb-5 mb-lg-0">
+            <div class="profile-wrapper">
+              <img src="profile.jpg" alt="Sayyid Profile" class="profile-img shadow-lg" onerror="this.src='https://via.placeholder.com/350x400/334155/ffffff?text=Your+Photo+Here'" />
+              <div class="profile-bg-shape"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="py-5">
+      <div class="container py-5">
+        <h2 class="section-title">Experience Journey</h2>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="custom-card">
+              <div class="icon-box"><i class="bi bi-people-fill"></i></div>
+              <h4>Advisor (Mudabbir)</h4>
+              <p class="text-info small mb-3">As-Syifa Boarding School | 2023 - 2024</p>
+              <p class="text-gray">Menjadi mentor 24 jam untuk siswa asrama, memimpin dengan keteladanan, dan meraih penghargaan "Best Mudabbir".</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="custom-card">
+              <div class="icon-box"><i class="bi bi-palette-fill"></i></div>
+              <h4>UI/UX Designer</h4>
+              <p class="text-info small mb-3">GYIS Singapore & Malaysia | Oct 2024</p>
+              <p class="text-gray">Mendesain antarmuka aplikasi untuk proyek SDGs. Berkontribusi pada kemenangan Juara 1 Best Team.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="custom-card">
+              <div class="icon-box"><i class="bi bi-broadcast"></i></div>
+              <h4>Media Committee</h4>
+              <p class="text-info small mb-3">ASFERA Event | Mar 2024</p>
+              <p class="text-gray">Bertanggung jawab penuh atas operasional Live Streaming acara besar dengan 500+ peserta nasional.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="py-5" style="background: rgba(255, 255, 255, 0.02)">
+      <div class="container py-5">
+        <h2 class="section-title">Prestasi & Projects</h2>
+        <div class="row align-items-center mb-5">
+          <div class="col-lg-5 mb-4 mb-lg-0">
+            <div class="p-4 rounded-4" style="background: linear-gradient(45deg, #1e293b, #0f172a); border: 1px solid rgba(255, 255, 255, 0.1)">
+              <span class="badge bg-warning text-dark mb-3">Highlight Project</span>
+              <h3 class="fw-bold">SDGs App Innovation</h3>
+              <p class="text-gray mt-3">Proyek pengembangan aplikasi edukasi tentang "Pengaruh Bahasa Gaul terhadap Bahasa Indonesia".</p>
+              <ul class="list-unstyled text-gray">
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Juara 1 Best Team (GYIS)</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Juara 2 Presentation</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> UI/UX Design Implementation</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="custom-card text-center">
+                  <h1 class="display-4 fw-bold text-white mb-0">OSN</h1>
+                  <p class="text-primary fw-bold">Informatics</p>
+                  <p class="small text-gray">National Science Olympiad Participant (2024)</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="custom-card text-center">
+                  <h1 class="display-4 fw-bold text-white mb-0">KSM</h1>
+                  <p class="text-info fw-bold">Mathematics</p>
+                  <p class="small text-gray">Madrasah Science Competition Participant (2023)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-4 text-center border-top border-secondary border-opacity-25">
+      <div class="container">
+        <h3 class="fw-bold mb-3">Let's Create Something Great!</h3>
+        <p class="text-gray mb-4">Interested in collaboration? Send me an email.</p>
+        <a href="mailto:Savvidabdurrahman.20@gmail.com" class="btn btn-outline-light rounded-pill px-4 mb-4">Email Me</a>
+        <p class="small text-secondary mb-0">&copy; 2025 Sayyid Abdurrahman. Designed with Bootstrap 5.</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
